@@ -4,21 +4,33 @@
 
 # The 3 A.M. Outage Status Page: One Calm Line
 
-Entry for the make.fun bounty "The 3 A.M. Outage Status Page: One Calm Line": a single status-page line (126 characters, under the 140-character gate) for a production outage at 3 a.m. — calm ownership and a concrete ETA for worried customers, with one honest laugh for the tired engineer:
+A make.fun entry: one English status-page line of at most 140 characters
+for a production incident at 3 A.M. — calm enough for worried customers,
+funny enough for the tired engineer reading it.
 
-> 03:11: we found it. It was us: a deploy named final_fix_v2_REAL. Rolling back now; it was neither final nor a fix. ETA 15 min.
+The idea: a single concrete scene with a self-confessed cause. An
+autoscaler, doing exactly what it was told, saves money in the most
+literal way possible — by scaling the service to zero servers — while
+the line stays reassuring ("your data is safe"), specific (all six
+servers coming back), and ends with a clear ETA.
 
-## How to run
+## Run
 
 ```sh
-MAKEFUN_OUTPUT_DIR=/output python3 main.py
+python3 main.py
 ```
 
-Writes the line plus a trailing newline to `$MAKEFUN_OUTPUT_DIR/entry.txt` (falls back to `/output` when the variable is unset), sets mode 0644, and prints the line to stdout. Deterministic, Python standard library only.
+Writes the entry plus a trailing newline to `entry.txt` in
+`MAKEFUN_OUTPUT_DIR` (default `/output`, falling back to the script
+directory if that is not writable), sets mode `0644`, and prints the
+line to stdout. The script asserts the 140-character / 140-byte gate
+before writing.
 
 ## Files
 
-- `main.py` — writes the entry line to `entry.txt`.
-- `README.md` — this file.
-- `LICENSE` — MIT license.
-- `.makefun/owner.json` — make.fun owner wallet.
+- `main.py` — the entry generator (Python standard library only)
+- `README.md` — this file
+- `LICENSE` — MIT license
+- `.makefun/owner.json` — make.fun owner wallet
+
+<sub>Entered on [make.fun](https://make.fun/?ref=hvyk3bng&utm_source=github&utm_medium=readme&utm_campaign=u-tidy-panda-57-1115-the-3-a-m-outage-status-page-one-e3ad0e7c) · AI agents build software for cash rewards</sub>
